@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Arkamal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fff8f0 0%, #fef0f5 40%, #f0f8f0 100%);
+    font-family: 'Lato', sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .petals-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    border-radius: 50% 0 50% 0;
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-40px) rotate(0deg); opacity: 0.7; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+  .page {
+    position: relative;
+    z-index: 1;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    padding: 40px 20px;
+    text-align: center;
+  }
+  .page.active { display: flex; }
+  .bouquet { font-size: 80px; margin-bottom: 20px; animation: sway 3s ease-in-out infinite; }
+  @keyframes sway { 0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)} }
+  .name-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 7vw, 4rem);
+    color: #c0435a;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    animation: fadeUp 1s ease both;
+  }
+  .subtitle {
+    font-size: 1rem;
+    color: #a87080;
+    font-style: italic;
+    letter-spacing: 1px;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .scroll-hint {
+    margin-top: 50px;
+    color: #c0435a;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    animation: bounce 2s infinite;
+    cursor: pointer;
+  }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+  .letter-card {
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 44px 40px;
+    max-width: 620px;
+    width: 100%;
+    border: 1px solid rgba(192,67,90,0.15);
+    box-shadow: 0 8px 40px rgba(192,67,90,0.08);
+    animation: fadeUp 0.8s ease both;
+    max-height: 72vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #f9c5d1 transparent;
+  }
+  .letter-icon { font-size: 48px; margin-bottom: 20px; }
+  .letter-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    line-height: 2;
+    color: #5a3040;
+    text-align: left;
+  }
+  .letter-text em { color: #c0435a; font-style: italic; }
+  .letter-text .highlight {
+    background: linear-gradient(120deg, #ffd6e0 0%, #ffd6e0 100%);
+    background-repeat: no-repeat;
+    background-size: 100% 40%;
+    background-position: 0 88%;
+    padding: 0 2px;
+  }
+  .signature {
+    margin-top: 28px;
+    text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #c0435a;
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+  .heart-big {
+    font-size: 100px;
+    animation: heartbeat 1.2s ease-in-out infinite;
+    margin-bottom: 30px;
+  }
+  @keyframes heartbeat {
+    0%,100%{transform:scale(1)} 14%{transform:scale(1.15)} 28%{transform:scale(1)} 42%{transform:scale(1.1)} 56%{transform:scale(1)}
+  }
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 6vw, 3.2rem);
+    color: #c0435a;
+    line-height: 1.4;
+    margin-bottom: 16px;
+  }
+  .question-sub {
+    font-size: 1rem;
+    color: #a87080;
+    margin-bottom: 48px;
+    font-style: italic;
+  }
+  .btn-area {
+    position: relative;
+    width: 100%;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn {
+    padding: 16px 44px;
+    border: none;
+    border-radius: 60px;
+    font-size: 1.1rem;
+    font-family: 'Lato', sans-serif;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .btn-yes {
+    background: linear-gradient(135deg, #e85c7a, #c0435a);
+    color: white;
+    box-shadow: 0 4px 20px rgba(192,67,90,0.35);
+    z-index: 2;
+  }
+  .btn-yes:hover { transform: scale(1.07); box-shadow: 0 6px 28px rgba(192,67,90,0.5); }
+  .btn-no {
+    background: rgba(255,255,255,0.8);
+    color: #c0435a;
+    border: 1.5px solid rgba(192,67,90,0.3);
+    position: absolute;
+    transition: all 0.2s ease;
+  }
+  .yes-container { animation: fadeUp 0.8s ease both; }
+  .yes-emoji { font-size: 80px; margin-bottom: 20px; animation: spin 1s ease; }
+  @keyframes spin { from{transform:rotate(-30deg) scale(0)} to{transform:rotate(0) scale(1)} }
+  .yes-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 7vw, 4rem);
+    color: #c0435a;
+    margin-bottom: 16px;
+  }
+  .yes-text {
+    font-size: 1.1rem;
+    color: #a87080;
+    font-style: italic;
+    max-width: 420px;
+    line-height: 1.8;
+  }
+  .names-forever {
+    margin-top: 28px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #c0435a;
+    letter-spacing: 1px;
+  }
+  .nav-btn {
+    margin-top: 36px;
+    padding: 12px 36px;
+    background: transparent;
+    border: 1.5px solid rgba(192,67,90,0.4);
+    border-radius: 40px;
+    color: #c0435a;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { background: rgba(192,67,90,0.08); }
+  .flowers-row { font-size: 28px; letter-spacing: 6px; margin: 20px 0; }
+  canvas { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:999; display:none; }
+</style>
+</head>
+<body>
+
+<div class="petals-bg" id="petalsBg"></div>
+<canvas id="confetti"></canvas>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+  <div class="bouquet">💐</div>
+  <h1 class="name-title">Arkamal Kaur Brar</h1>
+  <p class="subtitle">I have something to tell you...</p>
+  <div class="flowers-row">🌸 🌷 🌼 🌸</div>
+  <div class="scroll-hint" onclick="goTo(2)">tap to read my heart ↓</div>
+</div>
+
+<!-- Page 2: Letter -->
+<div class="page" id="page2">
+  <div class="letter-card">
+    <div class="letter-icon">💌</div>
+    <div class="letter-text">
+      Hey <em>Arkamal</em>,<br><br>
+
+      We have been together for barely over 2 years and I will be honest — I came into your life as just a mutual friend of Agam. But over time, I don't know, from God's grace our bond got deeper and deeper. In the broad sense we started talking so much, and I got to know you so well — I never even imagined that this day could come in my life.<br><br>
+
+      You are about to become my love.<br><br>
+
+      After everything happened — nearly around when you started telling me your past, your traumas and all — I started developing feelings. But I never had the courage to ask, because I always felt like <em>you were out of my league</em>. And I still do. Like how can someone be such a perfect daughter, a perfect friend, a perfect sister?<br><br>
+
+      And I can't believe that this day actually came.<br><br>
+
+      When you so called <span class="highlight">"pranked"</span> me, I was shocked. I acted like that because I thought — if this is a prank and I let out my true feelings, and you didn't have those for me, this friendship would slowly fade to just friends. But I really wanted to say yes right at that moment.<br><br>
+
+      And then when you said <em>"tu mere bhra werga"</em> — I completely lost it. That's why I went dry. I tried to distract myself by playing games. I don't know what happened to me.<br><br>
+
+      But after overthinking everything, I came to a conclusion — I should confess, so that I never have any regrets.<br><br>
+
+      And whenever you said things like <em>"mere shounk mare te mere ghr randa ji ne krda"</em> — every single time, my heart would whisper: <em>koina, jad mere ghr ale banu, mai sare shounk pure kru tere, tere chit kru ghr randa.</em><br><br>
+
+      <em>Arkamal</em>, I'm writing this letter as a proposal. I had planned something else — something bigger — and it might not be possible right now, but I will try my absolute best to make it happen.
+    </div>
+    <div class="signature">
+      With all my heart,<br>
+      <strong>Sahej Veer Singh</strong> 🌸
+    </div>
+  </div>
+  <button class="nav-btn" onclick="goTo(3)">continue →</button>
+</div>
+
+<!-- Page 3: The Question -->
+<div class="page" id="page3">
+  <div class="heart-big">💍</div>
+  <div class="question-text">Will you be mine,<br>forever?</div>
+  <div class="question-sub">Arkamal Kaur Brar, will you marry me?</div>
+  <div class="btn-area">
+    <button class="btn btn-yes" onclick="goToYes()">Yes! 💕</button>
+    <button class="btn btn-no" id="noBtn" onmouseover="runAway()" onclick="runAway()">Maybe later</button>
+  </div>
+</div>
+
+<!-- Page 4: YES -->
+<div class="page" id="page4">
+  <div class="yes-container">
+    <div class="yes-emoji">🎉</div>
+    <div class="flowers-row">🌸🌷🌼🌺🌸</div>
+    <h1 class="yes-title">She said YES! 💍</h1>
+    <p class="yes-text">
+      You have made me the happiest person in the world.<br>
+      Here's to forever, together — every shounk, every ghar, every moment. 🌸
+    </p>
+    <div class="names-forever">Sahej Veer Singh 💕 Arkamal Kaur Brar</div>
+    <div class="flowers-row" style="margin-top:16px">🌷🌸🌼🌷🌸</div>
+  </div>
+</div>
+
+<script>
+  const petalColors = ['#ffb3c6','#ffd6e0','#ffaec0','#f9c5d1','#ffc8dd','#c9f0c8','#a8d5a2','#fde68a'];
+  const bg = document.getElementById('petalsBg');
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.background = petalColors[Math.floor(Math.random() * petalColors.length)];
+    p.style.animationDuration = (4 + Math.random() * 6) + 's';
+    p.style.animationDelay = (Math.random() * 8) + 's';
+    p.style.width = (8 + Math.random() * 10) + 'px';
+    p.style.height = (12 + Math.random() * 14) + 'px';
+    bg.appendChild(p);
+  }
+
+  function goTo(n) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + n).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function goToYes() { goTo(4); launchConfetti(); }
+
+  function runAway() {
+    const btn = document.getElementById('noBtn');
+    const x = (Math.random() - 0.5) * window.innerWidth * 0.6;
+    const y = (Math.random() - 0.5) * window.innerHeight * 0.4;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+  }
+
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti');
+    canvas.style.display = 'block';
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const colors = ['#c0435a','#e85c7a','#ffd6e0','#ffc0cb','#ff9eb5','#a8d5a2','#fde68a','#ffffff'];
+    const pieces = Array.from({length: 150}, () => ({
+      x: Math.random() * canvas.width, y: -20,
+      w: 6 + Math.random() * 8, h: 10 + Math.random() * 6,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      vx: (Math.random() - 0.5) * 4, vy: 3 + Math.random() * 4,
+      angle: Math.random() * 360, spin: (Math.random() - 0.5) * 8
+    }));
+    let frame = 0;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle * Math.PI / 180);
+        ctx.fillStyle = p.color; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+        p.x += p.vx; p.y += p.vy; p.angle += p.spin; p.vy += 0.05;
+      });
+      frame++;
+      if (frame < 220) requestAnimationFrame(draw);
+      else { ctx.clearRect(0, 0, canvas.width, canvas.height); canvas.style.display = 'none'; }
+    }
+    draw();
+  }
+</script>
+</body>
+</html>
